@@ -38,37 +38,73 @@ h2 {
   color: #1F4F64;
 }
 
-/* VIDEO */
-.video-container {
+/* VIDEO + LOGO */
+.video-logo-container {
   display: flex;
+  gap: 20px;
+  align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
 }
 
-video {
+.video-wrapper,
+.logo-wrapper {
+  cursor: pointer;
+}
+
+.video-wrapper {
+  flex: 3;
+  min-width: 300px;
+}
+
+.video-wrapper video {
   width: 100%;
-  max-width: 900px;
   border-radius: 16px;
   box-shadow: 0 12px 30px rgba(0,0,0,0.25);
 }
 
-/* GALLERY */
-.gallery {
+.logo-wrapper {
+  flex: 1;
+  min-width: 150px;
+  display: flex;
+  justify-content: center;
+}
+
+.logo-wrapper img {
+  max-width: 180px;
+  width: 100%;
+}
+
+/* GALLERIES */
+.gallery,
+.gallery2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 24px;
 }
 
-.gallery img {
-  width: 100%;
+/* GALLERY ITEM */
+.gallery-item {
+  background: #f2f5f7;
   border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   box-shadow: 0 10px 24px rgba(0,0,0,0.18);
   transition: transform .3s ease, box-shadow .3s ease;
 }
 
-.gallery img:hover {
-  transform: scale(1.03);
+.gallery-item:hover {
+  transform: scale(1.05);
   box-shadow: 0 16px 34px rgba(0,0,0,0.28);
+}
+
+.gallery-item img {
+  max-width: 100%;
+  max-height: 110px;
+  object-fit: contain;
 }
 
 /* LIGHTBOX */
@@ -82,14 +118,15 @@ video {
   z-index: 1000;
 }
 
-.lightbox img {
-  max-width: 90%;
-  max-height: 90%;
-  border-radius: 12px;
-}
-
 .lightbox.active {
   display: flex;
+}
+
+.lightbox img,
+.lightbox video {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 14px;
 }
 
 /* COLORS */
@@ -129,6 +166,7 @@ footer {
 @media (max-width: 768px) {
   header h1 { font-size: 1.7rem; }
   section { margin: 40px auto; }
+  .video-logo-container { flex-direction: column; }
 }
 </style>
 </head>
@@ -140,60 +178,64 @@ footer {
   <p>Présentation • IangotyRT</p>
 </header>
 
+<!-- VIDEO + LOGO -->
 <section>
-  <div class="video-container">
-    <video autoplay loop muted playsinline>
-      <source src="logo.mp4" type="video/mp4">
-    </video>
+  <div class="video-logo-container">
+    <div class="video-wrapper" data-video="logofinal.mp4">
+      <video autoplay loop muted playsinline>
+        <source src="logofinal.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div class="logo-wrapper">
+      <img src="LogoFInal.png" data-image="LogoFInal.png">
+    </div>
   </div>
 </section>
 
+<!-- GALLERY -->
 <section>
   <h2>Galerie du logo</h2>
   <div class="gallery">
-    <img src="polo1.png" alt="Logo sur polo">
-    <img src="cap.png" alt="Logo sur casquette">
-    <img src="bag.png" alt="Logo sur sac">
+    <div class="gallery-item"><img src="polo1.png"></div>
+    <div class="gallery-item"><img src="cap.png"></div>
+    <div class="gallery-item"><img src="bag.svg"></div>
   </div>
 </section>
 
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox">
-  <img src="" alt="Preview">
-</div>
-
+<!-- COLORS -->
 <section>
   <h2>Couleurs officielles OMNIS</h2>
   <div class="colors">
-    <div class="color-card" style="background:#1F4F64">
-      Bleu institutionnel<br>Pantone 7477C<br>#1F4F64
-    </div>
-    <div class="color-card" style="background:#D22630">
-      Rouge énergie<br>Pantone 485C<br>#D22630
-    </div>
-    <div class="color-card" style="background:#43B02A">
-      Vert sportif<br>Pantone 361C<br>#43B02A
-    </div>
-    <div class="color-card" style="background:#8A8D8F">
-      Gris moderne<br>Cool Gray 8C<br>#8A8D8F
-    </div>
+    <div class="color-card" style="background:#1F4F64">Bleu institutionnel<br>#1F4F64</div>
+    <div class="color-card" style="background:#D22630">Rouge énergie<br>#D22630</div>
+    <div class="color-card" style="background:#43B02A">Vert sportif<br>#43B02A</div>
+    <div class="color-card" style="background:#8A8D8F">Gris moderne<br>#8A8D8F</div>
   </div>
 </section>
 
+<!-- GALLERY 2 -->
+<section>
+  <h2>Éléments vectoriels du logo</h2>
+  <div class="gallery2">
+    <div class="gallery-item"><img src="logo.svg"></div>
+    <div class="gallery-item"><img src="logo-slogan.svg"></div>
+    <div class="gallery-item"><img src="base.svg"></div>
+    <div class="gallery-item"><img src="number.svg"></div>
+    <div class="gallery-item"><img src="mount.svg"></div>
+    <div class="gallery-item"><img src="goute.svg"></div>
+    <div class="gallery-item"><img src="happy.svg"></div>
+    <div class="gallery-item"><img src="plante.svg"></div>
+  </div>
+</section>
+
+<!-- CONCEPT -->
 <section>
   <h2>Concept du logo</h2>
   <div class="concept">
-    Le logo du 50ᵉ anniversaire situe l’identité visuelle dans le cadre
-    de l’histoire et de la mission de l’Office des Mines Nationales et des
-    Industries Stratégiques (OMNIS), créé en 1976 comme établissement
-    public chargé de mettre en œuvre la politique nationale d’exploration
-    et d’exploitation des hydrocarbures, de valoriser les données géologiques
-    de base et d’assurer la promotion minière.
-    Par sa forme et ses couleurs, il symbolise la stabilité institutionnelle,
-    l’expertise accumulée au fil des décennies et la dynamique de progression
-    vers l’excellence, tout en traduisant l’esprit d’innovation, le professionnalisme
-    et l’engagement de l’Office pour le développement durable du secteur
-    extractif malgache.
+    Le logo du 50ᵉ anniversaire symbolise la stabilité institutionnelle,
+    l’expertise accumulée et la dynamique d’innovation de l’OMNIS
+    au service du développement durable.
   </div>
 </section>
 
@@ -201,20 +243,33 @@ footer {
   © 2025 – OMNIS Madagascar • Présentation concours logo
 </footer>
 
-<script>
-const galleryImages = document.querySelectorAll('.gallery img');
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = lightbox.querySelector('img');
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox"></div>
 
-galleryImages.forEach(img => {
+<script>
+const lightbox = document.getElementById('lightbox');
+
+/* IMAGE CLICKS */
+document.querySelectorAll('.gallery-item img, .logo-wrapper img').forEach(img => {
   img.addEventListener('click', () => {
-    lightboxImg.src = img.src;
+    lightbox.innerHTML = `<img src="${img.src}">`;
     lightbox.classList.add('active');
   });
 });
 
+/* VIDEO CLICK */
+document.querySelector('.video-wrapper').addEventListener('click', () => {
+  lightbox.innerHTML = `
+    <video controls autoplay>
+      <source src="logofinal.mp4" type="video/mp4">
+    </video>`;
+  lightbox.classList.add('active');
+});
+
+/* CLOSE LIGHTBOX */
 lightbox.addEventListener('click', () => {
   lightbox.classList.remove('active');
+  lightbox.innerHTML = '';
 });
 </script>
 
