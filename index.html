@@ -3,166 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Logo OMNIS  – 50 ans</title>
+<title>Logo OMNIS – 50 ans</title>
 
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, Helvetica, sans-serif; background: #f4f4f4; color: #222; line-height: 1.6; }
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f4f4f4;
-  color: #222;
-  line-height: 1.6;
-}
-
-/* HEADER */
-header {
-  background: #1F4F64;
-  color: white;
-  text-align: center;
-  padding: 40px 20px;
-}
-
+header { background: #1F4F64; color: white; text-align: center; padding: 40px 20px; }
 header h1 { font-size: 2.2rem; }
 header p { opacity: 0.9; }
 
-/* SECTIONS */
-section {
-  max-width: 1100px;
-  margin: 60px auto;
-  padding: 0 20px;
-}
+section { max-width: 1100px; margin: 60px auto; padding: 0 20px; }
+h2 { margin-bottom: 20px; color: #1F4F64; }
 
-h2 {
-  margin-bottom: 20px;
-  color: #1F4F64;
-}
+.video-logo-container { display: flex; gap: 20px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.video-wrapper, .logo-wrapper { cursor: pointer; }
+.video-wrapper { flex: 3; min-width: 300px; }
+.video-wrapper video { width: 100%; border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.25); }
+.logo-wrapper { flex: 1; min-width: 150px; display: flex; justify-content: center; }
+.logo-wrapper img { max-width: 180px; width: 100%; }
 
-/* VIDEO + LOGO */
-.video-logo-container {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-}
+.gallery, .gallery2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 24px; }
+.gallery-item { background: #f2f5f7; border-radius: 14px; padding: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 10px 24px rgba(0,0,0,0.18); transition: transform .3s ease, box-shadow .3s ease; }
+.gallery-item:hover { transform: scale(1.05); box-shadow: 0 16px 34px rgba(0,0,0,0.28); }
+.gallery-item img { max-width: 100%; max-height: 110px; object-fit: contain; }
 
-.video-wrapper,
-.logo-wrapper {
-  cursor: pointer;
-}
+.lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 1000; }
+.lightbox.active { display: flex; }
+.lightbox img, .lightbox video { max-width: 90%; max-height: 90%; border-radius: 14px; }
 
-.video-wrapper {
-  flex: 3;
-  min-width: 300px;
-}
+.colors { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.color-card { padding: 26px; border-radius: 18px; color: white; text-align: center; font-weight: bold; box-shadow: 0 8px 22px rgba(0,0,0,0.18); }
 
-.video-wrapper video {
-  width: 100%;
-  border-radius: 16px;
-  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
-}
+.concept { background: white; padding: 30px; border-radius: 18px; box-shadow: 0 10px 26px rgba(0,0,0,0.15); }
 
-.logo-wrapper {
-  flex: 1;
-  min-width: 150px;
-  display: flex;
-  justify-content: center;
-}
+footer { background: #222; color: #aaa; text-align: center; padding: 24px; font-size: 0.9rem; }
 
-.logo-wrapper img {
-  max-width: 180px;
-  width: 100%;
-}
-
-/* GALLERIES */
-.gallery,
-.gallery2 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 24px;
-}
-
-/* GALLERY ITEM */
-.gallery-item {
-  background: #f2f5f7;
-  border-radius: 14px;
-  padding: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 10px 24px rgba(0,0,0,0.18);
-  transition: transform .3s ease, box-shadow .3s ease;
-}
-
-.gallery-item:hover {
-  transform: scale(1.05);
-  box-shadow: 0 16px 34px rgba(0,0,0,0.28);
-}
-
-.gallery-item img {
-  max-width: 100%;
-  max-height: 110px;
-  object-fit: contain;
-}
-
-/* LIGHTBOX */
-.lightbox {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.85);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-}
-
-.lightbox.active {
-  display: flex;
-}
-
-.lightbox img,
-.lightbox video {
-  max-width: 90%;
-  max-height: 90%;
-  border-radius: 14px;
-}
-
-/* COLORS */
-.colors {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-}
-
-.color-card {
-  padding: 26px;
-  border-radius: 18px;
-  color: white;
-  text-align: center;
-  font-weight: bold;
-  box-shadow: 0 8px 22px rgba(0,0,0,0.18);
-}
-
-/* CONCEPT */
-.concept {
-  background: white;
-  padding: 30px;
-  border-radius: 18px;
-  box-shadow: 0 10px 26px rgba(0,0,0,0.15);
-}
-
-/* FOOTER */
-footer {
-  background: #222;
-  color: #aaa;
-  text-align: center;
-  padding: 24px;
-  font-size: 0.9rem;
-}
-
-/* RESPONSIVE */
 @media (max-width: 768px) {
   header h1 { font-size: 1.7rem; }
   section { margin: 40px auto; }
@@ -203,9 +79,6 @@ footer {
   </div>
 </section>
 
-
-
-
 <!-- GALLERY 2 -->
 <section>
   <h2>Éléments vectoriels du logo</h2>
@@ -218,9 +91,9 @@ footer {
     <div class="gallery-item"><img src="goute.svg"></div>
     <div class="gallery-item"><img src="happy.svg"></div>
     <div class="gallery-item"><img src="plante.svg"></div>
-     <div class="gallery-item"><img src="blueback.svg"></div>
-      <div class="gallery-item"><img src="whitback.svg"></div>
-      <div class="gallery-item"><img src="greyback.svg"></div>
+    <div class="gallery-item"><img src="blueback.svg"></div>
+    <div class="gallery-item"><img src="whitback.svg"></div>
+    <div class="gallery-item"><img src="greyback.svg"></div>
   </div>
 </section>
 
@@ -228,29 +101,10 @@ footer {
 <section>
   <h2>Couleurs officielles OMNIS</h2>
   <div class="colors">
-    <div class="color-card" style="background:#1F4F64">
-      Bleu institutionnel<br>
-      HEX #1F4F64<br>
-      RGB (31, 79, 100)
-    </div>
-
-    <div class="color-card" style="background:#D22630">
-      Rouge énergie<br>
-      HEX #D22630<br>
-      RGB (210, 38, 48)
-    </div>
-
-    <div class="color-card" style="background:#43B02A">
-      Vert sportif<br>
-      HEX #43B02A<br>
-      RGB (67, 176, 42)
-    </div>
-
-    <div class="color-card" style="background:#8A8D8F">
-      Gris moderne<br>
-      HEX #8A8D8F<br>
-      RGB (138, 141, 143)
-    </div>
+    <div class="color-card" style="background:#1F5168">Bleu<br>RVB (31, 81, 104)</div>
+    <div class="color-card" style="background:#C80018">Rouge <br>RVB (200, 0, 24)</div>
+    <div class="color-card" style="background:#41A62A">Vert <br>RVB (65, 166, 42)</div>
+    <div class="color-card" style="background:#868789">Gris <br>RVB (134, 135, 137)</div>
   </div>
 </section>
 
@@ -258,9 +112,10 @@ footer {
 <section>
   <h2>Concept du logo</h2>
   <div class="concept">
-    Le logo du 50ᵉ anniversaire symbolise la stabilité institutionnelle,
-    l’expertise accumulée et la dynamique d’innovation de l’OMNIS
-    au service du développement durable.
+   OMNIS célèbre 50 ans d’expertise et d’innovation au service
+  du développement durable. Un demi-siècle
+  d’excellence institutionnelle, de savoir-faire technique
+  et de vision pour l’avenir.
   </div>
 </section>
 
@@ -285,16 +140,32 @@ document.querySelectorAll('.gallery-item img, .logo-wrapper img').forEach(img =>
 /* VIDEO CLICK */
 document.querySelector('.video-wrapper').addEventListener('click', () => {
   lightbox.innerHTML = `
-    <video controls autoplay>
+    <video autoplay loop muted playsinline controls>
       <source src="logofinal.mp4" type="video/mp4">
     </video>`;
   lightbox.classList.add('active');
+  
+  const video = lightbox.querySelector('video');
+  video.play().catch(() => {
+    // fallback for autoplay issues
+    video.muted = true;
+    video.play();
+  });
 });
 
 /* CLOSE LIGHTBOX */
-lightbox.addEventListener('click', () => {
-  lightbox.classList.remove('active');
-  lightbox.innerHTML = '';
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) {
+    lightbox.classList.remove('active');
+    lightbox.innerHTML = '';
+  }
+});
+
+/* ENSURE MAIN VIDEO AUTOPLAY IN ALL CASES */
+const mainVideo = document.querySelector('.video-wrapper video');
+mainVideo.play().catch(() => {
+  mainVideo.muted = true;
+  mainVideo.play();
 });
 </script>
 
